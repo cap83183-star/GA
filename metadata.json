@@ -1,0 +1,6 @@
+{
+  "name": "합격 점수 계산기 (A형)",
+  "description": "기본점수, 가산점, 합격 기준 점수를 입력해 총점과 합격, 보충시험, 불합격 판정을 확인하는 계산기입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
