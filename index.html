@@ -6,21 +6,15 @@
     <title>합격 점수 계산기 (A형)</title>
     <meta
       name="description"
-      content="기본점수, 가산점, 합격 기준 점수를 입력해 총점과 합격, 보충시험, 불합격 판정을 확인하는 계산기입니다."
+      content="기본점수, 가산점, 합격 기준 점수를 입력해 총점과 합격, 보충시험, 불합격 판정을 확인하는 단일 HTML 계산기입니다."
     />
     <meta property="og:title" content="합격 점수 계산기 (A형)" />
     <meta
       property="og:description"
-      content="기본점수, 가산점, 합격 기준 점수를 입력해 총점과 합격, 보충시험, 불합격 판정을 확인하는 계산기입니다."
+      content="기본점수, 가산점, 합격 기준 점수를 입력해 총점과 합격, 보충시험, 불합격 판정을 확인하는 단일 HTML 계산기입니다."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
     <style>
       *,
       *::before,
@@ -58,8 +52,9 @@
         min-height: 100%;
         background-color: var(--bg-canvas);
         color: var(--text-primary);
-        font-family: "Plus Jakarta Sans", "Noto Sans KR", "Apple SD Gothic Neo",
-          "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR",
+          "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
       }
@@ -71,7 +66,7 @@
       }
 
       .font-numeric {
-        font-family: "IBM Plex Mono", "Plus Jakarta Sans", "Noto Sans KR",
+        font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas,
           monospace;
         font-variant-numeric: tabular-nums;
       }
@@ -118,7 +113,7 @@
         width: 100%;
         max-width: 1024px;
         margin: 0 auto;
-        padding: 40px 32px;
+        padding: 36px 32px 48px;
       }
 
       .workspace-grid {
@@ -302,6 +297,23 @@
       .btn-secondary:hover {
         background-color: #f8fafc;
         color: var(--text-primary);
+      }
+
+      .btn-text {
+        border: none;
+        background: transparent;
+        padding: 4px 8px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-muted);
+        cursor: pointer;
+        border-radius: 6px;
+        white-space: nowrap;
+      }
+
+      .btn-text:hover {
+        color: var(--fail-text);
+        background-color: #fef2f2;
       }
 
       /* Result States */
@@ -563,6 +575,113 @@
         line-height: 1.45;
       }
 
+      /* Local History Section */
+      .history-section {
+        margin-top: 28px;
+      }
+
+      .history-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #f1f5f9;
+      }
+
+      .history-title-group {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .history-meta {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .history-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .history-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 4px;
+        border-bottom: 1px solid #f1f5f9;
+      }
+
+      .history-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .history-load-btn {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        background: transparent;
+        border: none;
+        padding: 4px 6px;
+        margin: -4px -6px;
+        border-radius: 6px;
+        cursor: pointer;
+        text-align: left;
+        color: inherit;
+        font: inherit;
+        transition: background-color 0.15s ease;
+      }
+
+      .history-load-btn:hover {
+        background-color: #f8fafc;
+      }
+
+      .history-scores {
+        font-size: 13px;
+        color: var(--text-secondary);
+      }
+
+      .history-total {
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .history-outcome {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+
+      .history-judgment-pass {
+        font-weight: 600;
+        color: var(--pass-text);
+      }
+
+      .history-judgment-supp {
+        font-weight: 600;
+        color: var(--supp-text);
+      }
+
+      .history-judgment-fail {
+        font-weight: 600;
+        color: var(--fail-text);
+      }
+
+      .history-empty {
+        margin: 16px 0 0;
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
       /* Responsive */
       @media (max-width: 900px) {
         .workspace-grid {
@@ -584,7 +703,7 @@
         }
 
         .main-container {
-          padding: 24px 16px;
+          padding: 24px 16px 36px;
         }
 
         .panel {
@@ -604,6 +723,12 @@
 
         .criteria-grid-empty {
           grid-template-columns: 1fr;
+        }
+
+        .history-load-btn {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 4px;
         }
       }
     </style>
@@ -734,7 +859,9 @@
                     stroke-linejoin="round"
                     aria-hidden="true"
                   >
-                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                    <path
+                      d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"
+                    ></path>
                     <path d="M3 3v5h5"></path>
                   </svg>
                   <span>초기화</span>
@@ -757,7 +884,8 @@
             <div id="result-container">
               <div class="empty-state">
                 <p class="empty-state-title">
-                  왼쪽 입력칸에 점수를 입력하고 &lsquo;계산하기&rsquo; 버튼을 눌러주세요.
+                  왼쪽 입력칸에 점수를 입력하고 &lsquo;계산하기&rsquo; 버튼을
+                  눌러주세요.
                 </p>
                 <div class="criteria-grid criteria-grid-empty">
                   <div>
@@ -781,11 +909,41 @@
             </div>
           </section>
         </div>
+
+        <!-- 로컬 저장 기록 영역 (브라우저 localStorage) -->
+        <section
+          class="panel history-section"
+          aria-labelledby="history-section-title"
+        >
+          <div class="history-header">
+            <div class="history-title-group">
+              <h2 id="history-section-title" class="panel-title">
+                최근 계산 기록
+              </h2>
+              <span class="history-meta"
+                >브라우저 localStorage 자동 저장 · 외부 전송 없음</span
+              >
+            </div>
+            <button
+              type="button"
+              id="clear-history-btn"
+              class="btn-text"
+              hidden
+            >
+              기록 전체 삭제
+            </button>
+          </div>
+          <div id="history-container"></div>
+        </section>
       </main>
     </div>
 
     <script>
       (function () {
+        const STORAGE_INPUTS_KEY = 'pass_score_calc_a_inputs_v1';
+        const STORAGE_HISTORY_KEY = 'pass_score_calc_a_history_v1';
+        const MAX_HISTORY_ITEMS = 10;
+
         const form = document.getElementById('score-form');
         const baseInput = document.getElementById('base-score');
         const bonusInput = document.getElementById('bonus-score');
@@ -793,8 +951,35 @@
         const resetBtn = document.getElementById('reset-btn');
         const inlineError = document.getElementById('inline-error');
         const resultContainer = document.getElementById('result-container');
+        const historyContainer = document.getElementById('history-container');
+        const clearHistoryBtn = document.getElementById('clear-history-btn');
 
         const inputs = [baseInput, bonusInput, passingInput];
+
+        function safeReadStorage(key) {
+          try {
+            const raw = window.localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : null;
+          } catch (_err) {
+            return null;
+          }
+        }
+
+        function safeWriteStorage(key, value) {
+          try {
+            window.localStorage.setItem(key, JSON.stringify(value));
+          } catch (_err) {
+            // Private browsing or disabled storage fallback
+          }
+        }
+
+        function safeRemoveStorage(key) {
+          try {
+            window.localStorage.removeItem(key);
+          } catch (_err) {
+            // Ignore
+          }
+        }
 
         function formatNumber(value) {
           const rounded = Math.round(value * 10000) / 10000;
@@ -878,7 +1063,45 @@
           `;
         }
 
-        function renderResult(baseScore, bonusScore, passingScore, totalScore, judgment, shortfall) {
+        function computeOutcome(baseScore, bonusScore, passingScore) {
+          const totalScore = Math.round((baseScore + bonusScore) * 10000) / 10000;
+          const supplementalFloor =
+            Math.round((passingScore - 10) * 10000) / 10000;
+
+          let judgment;
+          if (totalScore >= passingScore) {
+            judgment = '합격';
+          } else if (totalScore >= supplementalFloor) {
+            judgment = '보충시험';
+          } else {
+            judgment = '불합격';
+          }
+
+          const shortfall =
+            judgment === '합격'
+              ? 0
+              : Math.round((passingScore - totalScore) * 10000) / 10000;
+
+          return {
+            baseScore,
+            bonusScore,
+            passingScore,
+            totalScore,
+            judgment,
+            shortfall,
+          };
+        }
+
+        function renderResult(outcome) {
+          const {
+            baseScore,
+            bonusScore,
+            passingScore,
+            totalScore,
+            judgment,
+            shortfall,
+          } = outcome;
+
           const stateClass =
             judgment === '합격'
               ? 'is-pass'
@@ -888,7 +1111,8 @@
 
           const minPass = Math.max(0, passingScore - 10);
           const maxAxis = Math.max(passingScore + 20, totalScore + 10, 100);
-          const clampPct = (val) => Math.min(100, Math.max(0, (val / maxAxis) * 100));
+          const clampPct = (val) =>
+            Math.min(100, Math.max(0, (val / maxAxis) * 100));
 
           const supplementalPct = clampPct(minPass);
           const passingPct = clampPct(passingScore);
@@ -994,11 +1218,110 @@
           `;
         }
 
+        function renderHistory() {
+          const saved = safeReadStorage(STORAGE_HISTORY_KEY);
+          const list = Array.isArray(saved) ? saved : [];
+
+          if (list.length === 0) {
+            clearHistoryBtn.hidden = true;
+            historyContainer.innerHTML =
+              '<p class="history-empty">계산하기를 실행하면 최근 기록이 브라우저에 저장됩니다.</p>';
+            return;
+          }
+
+          clearHistoryBtn.hidden = false;
+          const ul = document.createElement('ul');
+          ul.className = 'history-list';
+
+          list.forEach(function (item) {
+            const li = document.createElement('li');
+            li.className = 'history-item';
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'history-load-btn';
+            btn.title = '클릭하여 입력값 불러오기';
+
+            const leftSpan = document.createElement('span');
+            leftSpan.className = 'history-scores font-numeric';
+            leftSpan.innerHTML =
+              '기본 ' +
+              formatNumber(item.baseScore) +
+              ' + 가산 ' +
+              formatNumber(item.bonusScore) +
+              ' = <span class="history-total">총점 ' +
+              formatNumber(item.totalScore) +
+              '점</span> (기준 ' +
+              formatNumber(item.passingScore) +
+              '점)';
+
+            const rightSpan = document.createElement('span');
+            rightSpan.className = 'history-outcome';
+
+            const judgmentSpan = document.createElement('span');
+            judgmentSpan.className =
+              item.judgment === '합격'
+                ? 'history-judgment-pass'
+                : item.judgment === '보충시험'
+                  ? 'history-judgment-supp'
+                  : 'history-judgment-fail';
+            judgmentSpan.textContent = item.judgment;
+            rightSpan.appendChild(judgmentSpan);
+
+            if (item.judgment !== '합격') {
+              const gapSpan = document.createElement('span');
+              gapSpan.className = 'font-numeric';
+              gapSpan.style.color = 'var(--text-secondary)';
+              gapSpan.textContent =
+                '합격까지 ' + formatNumber(item.shortfall) + '점 부족';
+              rightSpan.appendChild(gapSpan);
+            }
+
+            btn.appendChild(leftSpan);
+            btn.appendChild(rightSpan);
+            btn.addEventListener('click', function () {
+              baseInput.value = String(item.baseScore);
+              bonusInput.value = String(item.bonusScore);
+              passingInput.value = String(item.passingScore);
+              inputs.forEach(function (el) {
+                el.classList.remove('is-error');
+                el.removeAttribute('aria-invalid');
+              });
+              inlineError.hidden = true;
+              persistInputs();
+              renderResult(item);
+            });
+
+            li.appendChild(btn);
+            ul.appendChild(li);
+          });
+
+          historyContainer.innerHTML = '';
+          historyContainer.appendChild(ul);
+        }
+
+        function persistInputs() {
+          safeWriteStorage(STORAGE_INPUTS_KEY, {
+            base: baseInput.value,
+            bonus: bonusInput.value,
+            passing: passingInput.value,
+          });
+        }
+
+        function appendHistory(outcome) {
+          const saved = safeReadStorage(STORAGE_HISTORY_KEY);
+          const list = Array.isArray(saved) ? saved : [];
+          const next = [outcome].concat(list).slice(0, MAX_HISTORY_ITEMS);
+          safeWriteStorage(STORAGE_HISTORY_KEY, next);
+          renderHistory();
+        }
+
         inputs.forEach(function (inputEl) {
           inputEl.addEventListener('input', function () {
             inputEl.classList.remove('is-error');
             inputEl.removeAttribute('aria-invalid');
             inlineError.hidden = true;
+            persistInputs();
           });
         });
 
@@ -1030,33 +1353,9 @@
           }
 
           inlineError.hidden = true;
-
-          const totalScore = Math.round((baseScore + bonusScore) * 10000) / 10000;
-          const supplementalFloor =
-            Math.round((passingScore - 10) * 10000) / 10000;
-
-          let judgment;
-          if (totalScore >= passingScore) {
-            judgment = '합격';
-          } else if (totalScore >= supplementalFloor) {
-            judgment = '보충시험';
-          } else {
-            judgment = '불합격';
-          }
-
-          const shortfall =
-            judgment === '합격'
-              ? 0
-              : Math.round((passingScore - totalScore) * 10000) / 10000;
-
-          renderResult(
-            baseScore,
-            bonusScore,
-            passingScore,
-            totalScore,
-            judgment,
-            shortfall
-          );
+          const outcome = computeOutcome(baseScore, bonusScore, passingScore);
+          renderResult(outcome);
+          appendHistory(outcome);
         });
 
         resetBtn.addEventListener('click', function () {
@@ -1066,8 +1365,29 @@
             inputEl.removeAttribute('aria-invalid');
           });
           inlineError.hidden = true;
+          safeRemoveStorage(STORAGE_INPUTS_KEY);
           resultContainer.innerHTML = getEmptyStateHTML();
         });
+
+        clearHistoryBtn.addEventListener('click', function () {
+          safeRemoveStorage(STORAGE_HISTORY_KEY);
+          renderHistory();
+        });
+
+        // 초기 로드 시 저장된 입력값 및 기록 복원
+        const savedInputs = safeReadStorage(STORAGE_INPUTS_KEY);
+        if (savedInputs && typeof savedInputs === 'object') {
+          if (typeof savedInputs.base === 'string') {
+            baseInput.value = savedInputs.base;
+          }
+          if (typeof savedInputs.bonus === 'string') {
+            bonusInput.value = savedInputs.bonus;
+          }
+          if (typeof savedInputs.passing === 'string') {
+            passingInput.value = savedInputs.passing;
+          }
+        }
+        renderHistory();
       })();
     </script>
   </body>
